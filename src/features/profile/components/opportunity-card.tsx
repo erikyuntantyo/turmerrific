@@ -1,4 +1,4 @@
-import { faEnvelope, faCalendarDays } from "@fortawesome/free-solid-svg-icons";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
@@ -8,10 +8,9 @@ type OpportunityCardProps = {
   title: string;
   description: string;
   email: string;
-  calLink: string;
 };
 
-export function OpportunityCard({ title, description, email, calLink }: OpportunityCardProps) {
+export function OpportunityCard({ title, description, email }: OpportunityCardProps) {
   return (
     <Section border>
       <Container>
@@ -24,12 +23,6 @@ export function OpportunityCard({ title, description, email, calLink }: Opportun
                 <Button className="gap-2">
                   <FontAwesomeIcon icon={faEnvelope} className="h-4 w-4" />
                   {email}
-                </Button>
-              </a>
-              <a href={calLink} target="_blank" rel="noopener noreferrer">
-                <Button className="gap-2">
-                  <FontAwesomeIcon icon={faCalendarDays} className="h-4 w-4" />
-                  {calLink.replace("https://", "")}
                 </Button>
               </a>
             </div>
