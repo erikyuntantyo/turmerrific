@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.4] — 2026-08-31
+
+### Added
+- `AvatarImage` falls back to name-derived initials (deterministic pastel color per name) instead of the generic silhouette when no image/email resolves
+
+### Fixed
+- First-paint dark-mode CSS fallback (`globals.css`, before `theme-init.js` runs) now scoped `:root:not(.light)` — previously unscoped, so it kept painting dark even after a user explicitly chose light on a dark-OS. `use-theme.ts` toggles both `.dark` and `.light` classes to give the guard a signal.
+
 ## [1.2.3] — 2026-08-31
 
 ### Security
