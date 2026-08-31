@@ -41,11 +41,11 @@ export function useTheme() {
   const isDark = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
+    // Keep both classes in sync — .light guards the CSS dark-mode media-query
+    // fallback (globals.css) from misfiring when OS is dark but theme is light.
+    const root = document.documentElement;
+    root.classList.toggle("dark", isDark);
+    root.classList.toggle("light", !isDark);
   }, [isDark]);
 
   const toggleTheme = () => {

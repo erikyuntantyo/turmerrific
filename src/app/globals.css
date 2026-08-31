@@ -109,6 +109,68 @@
   --metric-orange: oklch(0.68 0.18 55);
 }
 
+/* First paint (before theme-init.js runs) follows OS preference via this media query —
+   matches .dark below exactly, including --sidebar/--panel-header (a narrower version
+   that only covered --background/--foreground left the sidebar/header/search panel
+   flashing). If the stored preference (localStorage) later disagrees with the OS guess,
+   theme-init.js corrects it on the next frame — accepted trade-off: first paint always
+   follows OS, occasionally flashes-then-corrects for users who've explicitly overridden
+   away from their OS preference. :not(.light) is that correction's other half — set by
+   theme-init.js when the resolved theme is light despite the OS preferring dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: oklch(0.2046 0 0);
+    --foreground: oklch(0.9219 0 0);
+    --card: oklch(0.2686 0 0);
+    --card-foreground: oklch(0.9219 0 0);
+    --popover: oklch(0.2686 0 0);
+    --popover-foreground: oklch(0.9219 0 0);
+    --primary: oklch(0.7686 0.1647 70.0804);
+    --primary-foreground: oklch(0 0 0);
+    --secondary: oklch(0.2686 0 0);
+    --secondary-foreground: oklch(0.9219 0 0);
+    --muted: oklch(0.2393 0 0);
+    --muted-foreground: oklch(0.7155 0 0);
+    --accent: oklch(0.4732 0.1247 46.2007);
+    --accent-foreground: oklch(0.9243 0.1151 95.7459);
+    --destructive: oklch(0.6368 0.2078 25.3313);
+    --border: oklch(0.3715 0 0);
+    --input: oklch(0.3715 0 0);
+    --ring: oklch(0.7686 0.1647 70.0804);
+    --chart-1: oklch(0.8369 0.1644 84.4286);
+    --chart-2: oklch(0.6658 0.1574 58.3183);
+    --chart-3: oklch(0.4732 0.1247 46.2007);
+    --chart-4: oklch(0.5553 0.1455 48.9975);
+    --chart-5: oklch(0.4732 0.1247 46.2007);
+    --sidebar: oklch(0.1684 0 0);
+    --sidebar-foreground: oklch(0.9219 0 0);
+    --sidebar-primary: oklch(0.7686 0.1647 70.0804);
+    --sidebar-primary-foreground: oklch(1 0 0);
+    --sidebar-accent: oklch(0.4732 0.1247 46.2007);
+    --sidebar-accent-foreground: oklch(0.9243 0.1151 95.7459);
+    --sidebar-border: oklch(0.3715 0 0);
+    --sidebar-ring: oklch(0.7686 0.1647 70.0804);
+    --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+    --shadow-sm: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 1px 2px -2px hsl(0 0% 0% / 0.1);
+    --shadow-lg: 0px 4px 8px -1px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.1);
+    --sh-class: #4c97f8;
+    --sh-identifier: #d1d5db;
+    --sh-sign: #8996a3;
+    --sh-property: #79c0ff;
+    --sh-entity: #67cdcc;
+    --sh-jsxliterals: #a78bfa;
+    --sh-string: #7ee787;
+    --sh-keyword: #ff7b72;
+    --sh-comment: #8b949e;
+    --panel-header: oklch(0.3095 0.0266 266.7132 / 80%);
+    --metric-red: oklch(0.68 0.16 25);
+    --metric-green: oklch(0.7 0.13 150);
+    --metric-blue: oklch(0.68 0.14 250);
+    --metric-yellow: oklch(0.8 0.13 90);
+    --metric-orange: oklch(0.72 0.14 55);
+  }
+}
+
 .dark {
   --background: oklch(0.2046 0 0);
   --foreground: oklch(0.9219 0 0);
