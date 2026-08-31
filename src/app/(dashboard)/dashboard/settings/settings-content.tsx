@@ -10,7 +10,7 @@ import { settingsSections } from "@/features/dashboard/server/mock-data";
 export function SettingsContent() {
   const { toast } = useToast();
 
-  function handleSave(e: React.FormEvent) {
+  function handleSave(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     toast({ title: "Settings saved", variant: "success" });
   }
