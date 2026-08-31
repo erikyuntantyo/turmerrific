@@ -62,7 +62,7 @@ export function UsersContent() {
                 <TableCell>
                   <div className="flex items-center gap-3">
                     <Avatar className="h-8 w-8">
-                      <AvatarImage email={user.email} alt={user.name} />
+                      <AvatarImage email={user.email} alt={user.name} name={user.name} />
                     </Avatar>
                     <div>
                       <p className="text-sm font-medium">{user.name}</p>

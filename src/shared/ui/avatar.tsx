@@ -16,6 +16,30 @@ function getGravatarUrl(email?: string, size = 80): string | null {
   return `https://www.gravatar.com/avatar/${hash}?s=${size}&d=404`;
 }
 
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+// Pastel palette mirrors the catalog/work ProjectCard stack-pill colors — deterministic
+// per name, so the same person gets the same color everywhere (table row + edit dialog).
+const initialsColors = [
+  "bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-200",
+  "bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-200",
+  "bg-lime-100 dark:bg-lime-900/40 text-lime-800 dark:text-lime-200",
+  "bg-cyan-100 dark:bg-cyan-900/40 text-cyan-800 dark:text-cyan-200",
+  "bg-violet-100 dark:bg-violet-900/40 text-violet-800 dark:text-violet-200",
+  "bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-200",
+];
+
+function colorForName(name: string): string {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) | 0;
+  return initialsColors[Math.abs(hash) % initialsColors.length];
+}
+
 function Avatar({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -31,35 +55,24 @@ function AvatarImage({
   src,
   alt,
   email,
+  name,
 }: {
   className?: string;
   src?: string;
   alt?: string;
   email?: string;
+  // Fallback to initials when there's no image (or it fails to load) — falls back
+  // further to the generic silhouette icon if name isn't passed either.
+  name?: string;
 }) {
   const [hasError, setHasError] = React.useState(false);
-  const [triedGravatar, setTriedGravatar] = React.useState(false);
 
+  // src and gravatar-from-email are already unified into one candidate URL — only
+  // ever one <Image> load attempt, so one onError is enough (no separate retry tier).
   const imageSrc = src || (email ? getGravatarUrl(email) : null);
 
   if (!imageSrc || hasError) {
-    if (email && !triedGravatar) {
-      return (
-        <Image
-          data-slot="avatar-image"
-          src={getGravatarUrl(email) || ""}
-          alt={alt || ""}
-          fill
-          sizes="100%"
-          className={cn("aspect-square h-full w-full object-cover", className)}
-          onError={() => {
-            setTriedGravatar(true);
-            setHasError(true);
-          }}
-        />
-      );
-    }
-    return <AvatarPlaceholder className={className} />;
+    return <AvatarPlaceholder className={className} name={name} />;
   }
 
   return (
@@ -75,7 +88,24 @@ function AvatarImage({
   );
 }
 
-function AvatarPlaceholder({ className }: { className?: string }) {
+function AvatarPlaceholder({ className, name }: { className?: string; name?: string }) {
+  const initials = name ? getInitials(name) : "";
+
+  if (initials && name) {
+    return (
+      <div
+        data-slot="avatar-fallback"
+        className={cn(
+          "flex h-full w-full items-center justify-center text-sm font-medium",
+          colorForName(name),
+          className,
+        )}
+      >
+        {initials}
+      </div>
+    );
+  }
+
   return (
     <div
       data-slot="avatar-fallback"

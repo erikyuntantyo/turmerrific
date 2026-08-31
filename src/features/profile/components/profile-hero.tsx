@@ -30,7 +30,7 @@ export function ProfileHero({
           <div className="flex flex-col items-start gap-6 sm:flex-row sm:gap-8">
             <div className="animate-fade-in-up shrink-0">
               <Avatar className="h-28 w-28 sm:h-32 sm:w-32">
-                <AvatarImage email={email} alt={name} />
+                <AvatarImage email={email} alt={name} name={name} />
               </Avatar>
             </div>
 

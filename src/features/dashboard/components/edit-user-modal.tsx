@@ -2,6 +2,7 @@
 
 import { useState, type SubmitEvent } from "react";
 import { Modal, ModalHeader, ModalTitle, ModalFooter } from "@/shared/ui/modal";
+import { Avatar, AvatarImage } from "@/shared/ui/avatar";
 import { Button } from "@/shared/ui/button";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
@@ -55,6 +56,11 @@ function EditUserForm({
       </ModalHeader>
 
       <div className="space-y-4">
+        <div className="flex justify-center">
+          <Avatar className="h-16 w-16">
+            <AvatarImage email={form.email} alt={form.name} name={form.name} />
+          </Avatar>
+        </div>
         <div className="space-y-2">
           <Label htmlFor="user-name">Name</Label>
           <Input
