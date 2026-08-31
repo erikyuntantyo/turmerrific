@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.3] — 2026-08-31
+
+### Security
+- `next-auth` 4.24.0 → 4.24.15 — patches critical Auth.js email normalizer bypass (homoglyph `@` in magic-link sign-in, GHSA-7rqj-j65f-68wh)
+- `next` 16.2.6 → 16.3.3 — patches Turbopack middleware/proxy bypass, Server Actions DoS + SSRF, rewrites SSRF (also carries patched `sharp` 0.35.4)
+- `postcss` → patched (sourcemap path traversal; carries patched `nanoid`)
+- `eslint-config-next` unpinned from exact `16.0.10` to `16.3.3` (dev-only, unblocks newer transitive resolution)
+
+### Changed
+- `FormEvent`/`FormEventHandler` (deprecated in `@types/react` 19 — never mapped to a real DOM event) replaced with `SubmitEvent<HTMLFormElement>` across all `onSubmit` handlers
+
+### Fixed
+- theme-init inline boot script: `var` → `let`
+
 ## [1.2.1] — 2026-06-27
 
 ### Changed
