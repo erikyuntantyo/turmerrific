@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.0] — 2026-12-06
+
+### Changed
+- Theme tokens extracted from `globals.css` into `src/app/tokens.css` (palette = one editable file; `globals.css` keeps base/utility rules)
+- Hallmark polish pass: restyled `Button`, `Input`, `Tabs`, `ThemeToggle`, `Timeline`, header, profile components (`ProfileHero`, `ExperienceList`, `EducationGrid`), login, not-found, home, and dashboard surfaces (sidebar, overview chart, edit-user modal, users/forms pages)
+
+### Added
+- In-repo `CLAUDE.md` / `AGENTS.md` agent conventions
+
 ## [1.2.4] — 2026-08-31
 
 ### Added
