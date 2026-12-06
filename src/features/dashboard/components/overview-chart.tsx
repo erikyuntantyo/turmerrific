@@ -45,7 +45,13 @@ export function OverviewChart() {
                   color: "var(--foreground)",
                 }}
               />
-              <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
+              <Legend
+                iconType="circle"
+                wrapperStyle={{ fontSize: 12 }}
+                formatter={(value: string) => (
+                  <span className="text-muted-foreground">{value}</span>
+                )}
+              />
               <Area
                 type="monotone"
                 dataKey="users"

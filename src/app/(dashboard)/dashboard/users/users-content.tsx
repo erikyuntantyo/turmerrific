@@ -86,7 +86,7 @@ export function UsersContent() {
                       size="sm"
                       aria-label="Edit"
                       title="Edit"
-                      className="no-hover-glow hover:text-primary"
+                      className="no-hover-glow hover:text-brand"
                       onClick={() => setEditTarget(user)}
                     >
                       <FontAwesomeIcon icon={faPenToSquare} className="h-3.5 w-3.5" />

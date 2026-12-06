@@ -15,7 +15,7 @@ import { useTheme } from "@/shared/hooks/use-theme";
 // Google icon component
 function GoogleIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24">
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <path
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
         fill="#4285F4"
@@ -94,7 +94,7 @@ export default function LoginPage() {
         <Card>
           <CardHeader className="text-center">
             <div className="mb-4 flex items-center justify-center gap-2">
-              <FontAwesomeIcon icon={faCode} className="text-primary h-8 w-8" />
+              <FontAwesomeIcon icon={faCode} className="text-brand h-8 w-8" />
               <span className="text-2xl font-bold">{siteConfig.name}</span>
             </div>
             <CardTitle>Welcome back</CardTitle>
@@ -116,7 +116,10 @@ export default function LoginPage() {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="password">Password</Label>
-                  <button type="button" className="text-primary text-sm hover:underline">
+                  <button
+                    type="button"
+                    className="text-brand text-sm whitespace-nowrap hover:underline"
+                  >
                     Forgot password?
                   </button>
                 </div>
@@ -133,7 +136,7 @@ export default function LoginPage() {
                 {isLoading ? (
                   <>
                     <FontAwesomeIcon icon={faSpinner} className="mr-2 h-4 w-4 animate-spin" />
-                    Signing in...
+                    Signing in…
                   </>
                 ) : (
                   "Sign In"
@@ -145,8 +148,8 @@ export default function LoginPage() {
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t" />
               </div>
-              <div className="relative flex justify-center text-xs uppercase">
-                <span className="bg-card text-muted-foreground px-2">OR</span>
+              <div className="relative flex justify-center text-xs">
+                <span className="bg-card text-muted-foreground px-2">or</span>
               </div>
             </div>
 
@@ -166,7 +169,7 @@ export default function LoginPage() {
 
             <p className="text-muted-foreground mt-6 text-center text-sm">
               Don&apos;t have an account?{" "}
-              <button type="button" className="text-primary hover:underline">
+              <button type="button" className="text-brand hover:underline">
                 Sign up
               </button>
             </p>

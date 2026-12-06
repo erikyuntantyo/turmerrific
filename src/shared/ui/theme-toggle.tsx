@@ -18,7 +18,7 @@ export function ThemeToggle({ variant = "button", className }: ThemeToggleProps)
       <button
         onClick={toggleTheme}
         className={
-          className || "text-muted-foreground hover:text-primary no-hover-glow transition-colors"
+          className || "text-muted-foreground hover:text-brand no-hover-glow transition-colors"
         }
       >
         <FontAwesomeIcon icon={isDark ? faSun : faMoon} className="h-4 w-4" />

@@ -24,15 +24,11 @@ export default function Home() {
         <Section className="py-8 md:py-24">
           <Container>
             <div className="max-w-2xl">
-              <span className="animate-fade-in-up mb-4 inline-block rounded-full border border-yellow-500 bg-linear-to-r from-yellow-500/15 to-yellow-600/5 px-3 py-1 text-xs font-medium text-yellow-500 dark:border-yellow-300/50 dark:from-yellow-200/15 dark:to-yellow-300/5 dark:text-yellow-200">
-                Starter Kit
-              </span>
-
               <h1 className="animate-fade-in-up mb-4 text-4xl font-bold tracking-tight delay-100 md:text-6xl">
                 Build Something Great
               </h1>
 
-              <p className="animate-fade-in-up mb-6 text-lg text-orange-400 delay-200 dark:text-orange-300">
+              <p className="animate-fade-in-up text-muted-foreground mb-6 text-lg delay-200">
                 A clean Next.js starter with UI components, dark mode, MDX content, and everything
                 you need to ship fast.
               </p>
@@ -55,14 +51,14 @@ export default function Home() {
             <div className="max-w-5xl">
               <h2 className="mb-2 text-2xl font-bold">What&apos;s Included</h2>
               <p className="text-muted-foreground mb-8 text-sm">
-                Everything you need to start building — nothing you don&apos;t
+                Everything you need to start building, nothing you don&apos;t
               </p>
 
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <Card className="hover-lift p-5 md:p-6">
                   <h3 className="mb-2 font-semibold">UI Components</h3>
                   <p className="text-muted-foreground text-sm">
-                    Button, Card, Input, Badge, Table, Toast, Modal, Tag, and more — all built with
+                    Button, Card, Input, Badge, Table, Toast, Modal, Tag, and more, all built with
                     Tailwind CSS and ready to use.
                   </p>
                 </Card>

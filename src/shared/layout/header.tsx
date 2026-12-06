@@ -35,7 +35,7 @@ export function Header() {
             href="/"
             className="hidden items-center gap-2 text-xl font-bold tracking-tight md:flex"
           >
-            <FontAwesomeIcon icon={faCode} className="text-primary" />
+            <FontAwesomeIcon icon={faCode} className="text-brand" />
             <span>{siteConfig.name}</span>
           </Link>
 
@@ -47,8 +47,8 @@ export function Header() {
                   href={item.href}
                   className={`text-sm font-medium transition-colors ${
                     pathname === item.href || pathname.startsWith(item.href + "/")
-                      ? "text-primary"
-                      : "hover:text-primary"
+                      ? "text-brand"
+                      : "hover:text-brand"
                   }`}
                 >
                   {item.label}
@@ -64,11 +64,11 @@ export function Header() {
       </header>
 
       {/* Mobile Breadcrumb */}
-      <div className="bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-40 border-b backdrop-blur md:hidden">
+      <div className="bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-40 border-b backdrop-blur md:static md:hidden">
         <nav aria-label="Breadcrumb" className="flex h-12 min-w-0 items-center gap-1 px-4 text-sm">
           {breadcrumb.length === 0 ? (
             <Link href="/" className="flex items-center gap-2 text-xl font-bold tracking-tight">
-              <FontAwesomeIcon icon={faCode} className="text-primary" />
+              <FontAwesomeIcon icon={faCode} className="text-brand" />
               <span>{siteConfig.name}</span>
             </Link>
           ) : (

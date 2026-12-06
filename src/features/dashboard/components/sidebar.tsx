@@ -78,7 +78,7 @@ function SidebarNav({
                 href="/"
                 className="text-sidebar-foreground flex items-center gap-2 text-xl font-bold tracking-tight"
               >
-                <FontAwesomeIcon icon={faCode} className="text-primary" />
+                <FontAwesomeIcon icon={faCode} className="text-brand" />
                 <span>{siteConfig.name}</span>
               </Link>
               <button
@@ -159,7 +159,7 @@ export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onClose }: Si
               href="/"
               className="text-sidebar-foreground flex items-center gap-2 text-xl font-bold tracking-tight"
             >
-              <FontAwesomeIcon icon={faCode} className="text-primary" />
+              <FontAwesomeIcon icon={faCode} className="text-brand" />
               <span>{siteConfig.name}</span>
             </Link>
             <button

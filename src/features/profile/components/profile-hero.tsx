@@ -41,7 +41,7 @@ export function ProfileHero({
                 {name}
               </h1>
 
-              <p className="text-primary mb-3 text-lg font-medium">{title}</p>
+              <p className="text-brand mb-3 text-lg font-medium">{title}</p>
 
               <div className="text-muted-foreground mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm sm:gap-x-0">
                 <span>{location}</span>
@@ -52,7 +52,7 @@ export function ProfileHero({
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-primary hover:underline"
+                      className="text-brand hover:underline"
                     >
                       {link.label}
                     </a>

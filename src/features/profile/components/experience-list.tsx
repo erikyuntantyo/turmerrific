@@ -43,9 +43,9 @@ export function ExperienceList({ experiences, skills }: ExperienceListProps) {
                 <div className="mb-3 flex flex-col gap-1 md:flex-row md:items-baseline md:justify-between">
                   <div>
                     <h3 className="font-semibold">{exp.title}</h3>
-                    <p className="text-primary text-sm font-medium">
+                    <p className="text-brand text-sm font-medium">
                       {exp.company}{" "}
-                      <span className="text-muted-foreground font-normal">— {exp.location}</span>
+                      <span className="text-muted-foreground font-normal">, {exp.location}</span>
                     </p>
                   </div>
                   <span className="text-muted-foreground shrink-0 text-xs md:text-right">

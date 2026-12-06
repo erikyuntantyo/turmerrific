@@ -15,9 +15,9 @@ export type TimelineRelease = {
 };
 
 const typeStyles: Record<TimelineItemType, string> = {
-  feat: "bg-green-500/10 text-green-600 dark:text-green-400",
-  improve: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
-  fix: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+  feat: "bg-green-500/10 text-green-700 dark:text-green-400",
+  improve: "bg-blue-500/10 text-blue-700 dark:text-blue-400",
+  fix: "bg-amber-500/10 text-amber-700 dark:text-amber-400",
 };
 
 const typeLabels: Record<TimelineItemType, string> = {
@@ -43,13 +43,13 @@ export function Timeline({ releases }: { releases: TimelineRelease[] }) {
                       : "bg-muted border-border border-2"
                   }`}
                 >
-                  <span className="text-[10px] font-bold">{release.version.replace("v", "")}</span>
+                  <span className="text-[11px] font-bold">{release.version.replace("v", "")}</span>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-semibold">{release.label}</span>
                   <span className="text-muted-foreground text-xs">{release.date}</span>
                   {release.status === "latest" && (
-                    <span className="bg-primary/10 text-primary rounded px-1.5 py-0.5 text-[10px] font-medium">
+                    <span className="bg-primary/10 text-brand rounded px-1.5 py-0.5 text-[11px] font-medium">
                       latest
                     </span>
                   )}
@@ -62,7 +62,7 @@ export function Timeline({ releases }: { releases: TimelineRelease[] }) {
                 {release.items.map((item, i) => (
                   <div key={i} className="flex items-start gap-2 text-sm">
                     <span
-                      className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium ${typeStyles[item.type]}`}
+                      className={`shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium ${typeStyles[item.type]}`}
                     >
                       {typeLabels[item.type]}
                     </span>

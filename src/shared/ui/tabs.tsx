@@ -177,7 +177,7 @@ export function Tabs({
               {tab.icon && <FontAwesomeIcon icon={tab.icon} className="h-3.5 w-3.5" />}
               {tab.label}
               {tab.badge && (
-                <span className="bg-primary/15 text-primary rounded-full px-1.5 text-[10px] font-bold">
+                <span className="bg-primary/15 text-brand rounded-full px-1.5 text-[10px] font-bold">
                   {tab.badge}
                 </span>
               )}

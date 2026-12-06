@@ -11,7 +11,7 @@ import { cn } from "@/shared/utils/utils";
 
 function GoogleIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24">
+    <svg className={className} viewBox="0 0 24 24" aria-hidden="true">
       <path
         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
         fill="#4285F4"
@@ -53,7 +53,7 @@ function LoginPreview() {
     <Card className="w-full max-w-md">
       <CardHeader className="text-center">
         <div className="mb-4 flex items-center justify-center gap-2">
-          <FontAwesomeIcon icon={faCode} className="text-primary h-8 w-8" />
+          <FontAwesomeIcon icon={faCode} className="text-brand h-8 w-8" />
           <span className="text-2xl font-bold">Starter Kit</span>
         </div>
         <CardTitle>Welcome back</CardTitle>
@@ -68,7 +68,10 @@ function LoginPreview() {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <Label htmlFor="login-password">Password</Label>
-              <button type="button" className="text-primary text-sm hover:underline">
+              <button
+                type="button"
+                className="text-brand text-sm whitespace-nowrap hover:underline"
+              >
                 Forgot password?
               </button>
             </div>
@@ -78,7 +81,7 @@ function LoginPreview() {
             {isLoading ? (
               <>
                 <FontAwesomeIcon icon={faSpinner} className="mr-2 h-4 w-4 animate-spin" />
-                Signing in...
+                Signing in…
               </>
             ) : (
               "Sign In"
@@ -90,8 +93,8 @@ function LoginPreview() {
           <div className="absolute inset-0 flex items-center">
             <span className="w-full border-t" />
           </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-card text-muted-foreground px-2">OR</span>
+          <div className="relative flex justify-center text-xs">
+            <span className="bg-card text-muted-foreground px-2">or</span>
           </div>
         </div>
 
@@ -111,7 +114,7 @@ function LoginPreview() {
 
         <p className="text-muted-foreground mt-6 text-center text-sm">
           Don&apos;t have an account?{" "}
-          <button type="button" className="text-primary hover:underline">
+          <button type="button" className="text-brand hover:underline">
             Sign up
           </button>
         </p>
@@ -134,7 +137,7 @@ function RegisterPreview() {
     <Card className="w-full max-w-md">
       <CardHeader className="text-center">
         <div className="mb-4 flex items-center justify-center gap-2">
-          <FontAwesomeIcon icon={faCode} className="text-primary h-8 w-8" />
+          <FontAwesomeIcon icon={faCode} className="text-brand h-8 w-8" />
           <span className="text-2xl font-bold">Starter Kit</span>
         </div>
         <CardTitle>Create an account</CardTitle>
@@ -168,7 +171,7 @@ function RegisterPreview() {
             {isLoading ? (
               <>
                 <FontAwesomeIcon icon={faSpinner} className="mr-2 h-4 w-4 animate-spin" />
-                Creating account...
+                Creating account…
               </>
             ) : (
               "Create Account"
@@ -180,8 +183,8 @@ function RegisterPreview() {
           <div className="absolute inset-0 flex items-center">
             <span className="w-full border-t" />
           </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-card text-muted-foreground px-2">OR</span>
+          <div className="relative flex justify-center text-xs">
+            <span className="bg-card text-muted-foreground px-2">or</span>
           </div>
         </div>
 
@@ -192,7 +195,7 @@ function RegisterPreview() {
 
         <p className="text-muted-foreground mt-6 text-center text-sm">
           Already have an account?{" "}
-          <button type="button" className="text-primary hover:underline">
+          <button type="button" className="text-brand hover:underline">
             Sign in
           </button>
         </p>
@@ -211,7 +214,7 @@ export function FormsContent() {
       <div>
         <h1 className="text-2xl font-bold">Forms</h1>
         <p className="text-muted-foreground mt-1 text-sm">
-          Authentication form previews — login and registration
+          Authentication form previews: login and registration
         </p>
       </div>
 

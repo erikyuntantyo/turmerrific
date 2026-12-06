@@ -32,7 +32,7 @@ export function EducationGrid({ education, certifications }: EducationGridProps)
                         href={cert.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:text-primary font-semibold transition-colors"
+                        className="hover:text-brand font-semibold transition-colors"
                       >
                         {cert.name}
                       </a>
